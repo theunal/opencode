@@ -40,6 +40,7 @@ import { ShellID } from "@/tool/shell/id"
 import { FSUtil } from "@opencode-ai/core/fs-util"
 import { Truncate } from "@/tool/truncate"
 import { Image } from "@/image/image"
+import { Goal } from "@/session/goal"
 import { decodeDataUrl } from "@/util/data-url"
 import { Process } from "@/util/process"
 import { Cause, Effect, Exit, Latch, Layer, Option, Scope, Context, Schema, Types } from "effect"
@@ -121,6 +122,7 @@ export const layer = Layer.effect(
     const summary = yield* SessionSummary.Service
     const sys = yield* SystemPrompt.Service
     const llm = yield* LLM.Service
+    const goal = yield* Goal.Service
     const events = yield* EventV2Bridge.Service
     const flags = yield* RuntimeFlags.Service
     const database = yield* Database.Service
@@ -1524,6 +1526,10 @@ export const layer = Layer.effect(
         { parts },
       )
 
+      if (input.command === Command.Default.GOAL && input.arguments.trim()) {
+        yield* goal.set(input.sessionID, input.arguments.trim())
+      }
+
       const result = yield* prompt({
         sessionID: input.sessionID,
         messageID: input.messageID,
@@ -1575,6 +1581,7 @@ export const defaultLayer = Layer.suspend(() =>
     Layer.provide(Image.defaultLayer),
     Layer.provide(
       Layer.mergeAll(
+        Goal.defaultLayer,
         Agent.defaultLayer,
         Database.defaultLayer,
         SystemPrompt.defaultLayer,
@@ -1707,6 +1714,7 @@ export const node = LayerNode.make(layer, [
   ToolRegistry.node,
   Truncate.node,
   Image.node,
+  Goal.node,
   CrossSpawnSpawner.node,
   Instruction.node,
   SessionRunState.node,

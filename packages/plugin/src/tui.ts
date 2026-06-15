@@ -388,6 +388,7 @@ export type TuiState = {
     get: (sessionID: string) => Session | undefined
     diff: (sessionID: string) => ReadonlyArray<TuiSidebarFileItem>
     todo: (sessionID: string) => ReadonlyArray<TuiSidebarTodoItem>
+    goal: (sessionID: string) => ReadonlyArray<TuiSidebarGoalItem>
     messages: (sessionID: string) => ReadonlyArray<Message>
     status: (sessionID: string) => SessionStatus | undefined
     permission: (sessionID: string) => ReadonlyArray<PermissionRequest>
@@ -450,6 +451,11 @@ export type TuiSidebarFileItem = {
   file: string
   additions: number
   deletions: number
+}
+
+export type TuiSidebarGoalItem = {
+  condition: string
+  react: number
 }
 
 export type TuiHostSlotMap = {

@@ -127,6 +127,9 @@ function stateApi(sync: ReturnType<typeof useSync>): TuiPluginApi["state"] {
           item.file === undefined ? [] : [{ ...item, file: item.file }],
         )
       },
+      goal(_sessionID) {
+        return []
+      },
       todo(sessionID) {
         return sync.data.todo[sessionID] ?? []
       },

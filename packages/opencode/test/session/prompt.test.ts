@@ -25,6 +25,7 @@ import { Image } from "../../src/image/image"
 
 import { Question } from "../../src/question"
 import { Todo } from "../../src/session/todo"
+import { Goal } from "../../src/session/goal"
 import { Session } from "@/session/session"
 import { SessionMessageTable } from "@opencode-ai/core/session/sql"
 import { LLM } from "../../src/session/llm"
@@ -214,6 +215,7 @@ function makePrompt(input?: { processor?: "blocking" }) {
   )
   return SessionPrompt.layer.pipe(
     Layer.provide(SessionRevert.defaultLayer),
+    Layer.provide(Goal.defaultLayer),
     Layer.provide(Image.defaultLayer),
     Layer.provide(summary),
     Layer.provideMerge(run),

@@ -54,6 +54,7 @@ export function hints(template: string) {
 export const Default = {
   INIT: "init",
   REVIEW: "review",
+  GOAL: "goal",
 } as const
 
 export interface Interface {
@@ -93,6 +94,13 @@ export const layer = Layer.effect(
         },
         subtask: true,
         hints: hints(PROMPT_REVIEW),
+      }
+      commands[Default.GOAL] = {
+        name: Default.GOAL,
+        description: "set a goal for the session",
+        source: "command",
+        template: "The user has set a goal for this session. Your goal is: $ARGUMENTS\n\nFocus all efforts on achieving this goal. When you believe the goal is complete, verify against the goal criteria and report your findings.",
+        hints: hints("$ARGUMENTS"),
       }
 
       for (const [name, command] of Object.entries(cfg.command ?? {})) {
